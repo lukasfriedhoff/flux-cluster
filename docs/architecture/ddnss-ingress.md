@@ -61,8 +61,14 @@ restore real client IPs (currently lost to the tunnel SNAT).
   Stalwart takes `local_port` from the PROXY header's destination port, so
   a test frontend on another port must `tcp-request connection
   set-dst-port int(25)` or Stalwart demands AUTH. The IONOS panel firewall
-  must allow TCP 25 (it also blocks 587/465). maddy keeps :587/:465 on
-  ionos1 for outbound submission. Rollback: delete the two `smtp_in` /
+  must allow TCP 25 (open since 2026-12-04; 587/465/993 pending).
+  Mail clients ride the same pattern: ionos1 haproxy binds
+  217.160.11.254:993/587/465 -> pod :10993/:10587/:10465 -> Stalwart's
+  *-public listeners (pod :587 stays the legacy maddy relay frontend; maddy
+  now listens only on 10.172.0.1:587 and is unused). Stalwart's OUTBOUND
+  :25 does NOT use this pod: its own wg-egress sidecar is peer 10.172.0.6,
+  ionos1 forwards only dport 25 from it and SNATs to 217.160.11.254
+  (iptables comments `stalwart-egress*`, rules.v4). Rollback: delete the two `smtp_in` /
   `cluster_smtp` blocks (backup `/etc/haproxy/haproxy.cfg.bak-pre-smtp-20261204`)
   and `systemctl reload haproxy`.
 - ACME http-01 for ddnss hostnames rides the :80 tunnel path — certs can only
