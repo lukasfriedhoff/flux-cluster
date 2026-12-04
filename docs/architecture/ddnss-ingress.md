@@ -52,6 +52,19 @@ restore real client IPs (currently lost to the tunnel SNAT).
   matches in PREROUTING before local delivery, bypassing haproxy. The old
   rule set is at `/etc/iptables/rules.v4.bak-pre-haproxy`. Port 80 stays
   plain DNAT (ACME + redirect only).
+- **:25 inbound MX for hackimpott.de (since 2026-12-04)**: same shape as
+  :443 — ionos1 haproxy `frontend smtp_in` (`bind :25`) -> `10.172.0.4:25
+  send-proxy-v2` -> pod haproxy `frontend smtp_in` -> `stalwart.mail:25`.
+  Stalwart's `smtp` listener trusts PROXY from the pod CIDR
+  (`overrideProxyTrustedNetworks`, flux-apps `apps/stalwart/apply-plan.yaml`)
+  and NetworkPolicy `mail/stalwart-smtp` admits :25 only from this namespace.
+  Stalwart takes `local_port` from the PROXY header's destination port, so
+  a test frontend on another port must `tcp-request connection
+  set-dst-port int(25)` or Stalwart demands AUTH. The IONOS panel firewall
+  must allow TCP 25 (it also blocks 587/465). maddy keeps :587/:465 on
+  ionos1 for outbound submission. Rollback: delete the two `smtp_in` /
+  `cluster_smtp` blocks (backup `/etc/haproxy/haproxy.cfg.bak-pre-smtp-20261204`)
+  and `systemctl reload haproxy`.
 - ACME http-01 for ddnss hostnames rides the :80 tunnel path — certs can only
   issue after the DNAT flip.
 - Debugging: `wg show wg0 latest-handshakes` on ionos1;
