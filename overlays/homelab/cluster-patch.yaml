@@ -404,10 +404,10 @@ data:
   homepage_suspend: "false"
   pretix_suspend: "false"
   pretalx_suspend: "false"
-  # Stalwart stopped 2026-10-30 until the hackimpott.de DNS change is merged
-  # (Kustomization suspended, workloads scaled to 0 by hand; flip back to
-  # "false" and `flux reconcile ks` to resume on the git-declared state).
-  stalwart_suspend: "true"
+  # Stalwart resumed 2026-12-04 to build the inbound :25 path (ionos1 haproxy
+  # -> wg -> ddnss-ingress -> stalwart, PROXY v2). The public MX still points
+  # at mail.chaospott.de; the MX flip is a separate NOC/dns PR.
+  stalwart_suspend: "false"
   # A2S QUERY ports (game port + 1 for valheim), via the MetalLB VIPs.
   gameserver_exporter_targets: "valheim=10.3.20.43:2457,icarus=10.3.20.42:27015"
   icarus_server_name: "h4xx Icarus"
