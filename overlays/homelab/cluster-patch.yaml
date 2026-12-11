@@ -78,8 +78,6 @@ data:
   garage_suspend: "false"
   garage_node1_name: srv1
   garage_node1_path: /var/lib/garage
-  garage_node2_name: srv8
-  garage_node2_path: /var/lib/longhorn-disk1/garage
   garage_node3_name: srv9
   garage_node3_path: /var/lib/garage
   # Second instance on srv9, on its own SSD (sdd), replacing srv8's USB disk.

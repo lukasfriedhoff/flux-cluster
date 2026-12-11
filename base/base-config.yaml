@@ -204,8 +204,6 @@ data:
   garage_limits_memory: "1536Mi"
   garage_node1_name: "node1"
   garage_node1_path: "/var/lib/garage"
-  garage_node2_name: "node2"
-  garage_node2_path: "/var/lib/garage"
   garage_node3_name: "node3"
   garage_node3_path: "/var/lib/garage"
   # Slot 4 may share a machine with another slot (a second instance on its own
