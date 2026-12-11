@@ -208,6 +208,11 @@ data:
   garage_node2_path: "/var/lib/garage"
   garage_node3_name: "node3"
   garage_node3_path: "/var/lib/garage"
+  # Slot 4 may share a machine with another slot (a second instance on its own
+  # disk), so its instance name and the host it is pinned to are separate.
+  garage_node4_name: "node4"
+  garage_node4_host: "node4"
+  garage_node4_path: "/var/lib/garage"
   # Cutover target for S3 consumers: flip a consumer's endpoint from
   # ${object_storage_endpoint} (MinIO) to this once Garage is verified.
   garage_s3_endpoint: "garage.object-storage.svc.cluster.local:3900"

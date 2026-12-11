@@ -82,6 +82,10 @@ data:
   garage_node2_path: /var/lib/longhorn-disk1/garage
   garage_node3_name: srv9
   garage_node3_path: /var/lib/garage
+  # Second instance on srv9, on its own SSD (sdd), replacing srv8's USB disk.
+  garage_node4_name: srv9b
+  garage_node4_host: srv9
+  garage_node4_path: /var/lib/longhorn-disk7/garage
 
   # Nix cache and builders
   nix_cache_suspend: "false"
