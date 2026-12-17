@@ -11,7 +11,7 @@ metadata:
   name: media-secrets
   namespace: flux-system
 spec:
-  suspend: ${media_suspend:=false}
+  suspend: ${media_suspend:=true}
   dependsOn:
     - name: namespaces
   decryption:
@@ -19,7 +19,7 @@ spec:
     secretRef:
       name: sops-age
   interval: 1h0m0s
-  path: ./secrets/${media_secrets_overlay:=homelab}
+  path: ./secrets/${media_secrets_overlay:=disabled}
   prune: true
   retryInterval: 10m0s
   sourceRef:
@@ -34,7 +34,7 @@ metadata:
   name: media-app
   namespace: flux-system
 spec:
-  suspend: ${media_suspend:=false}
+  suspend: ${media_suspend:=true}
   force: ${media_force:=false}
   dependsOn:
     - name: namespaces

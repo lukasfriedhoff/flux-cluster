@@ -22,10 +22,10 @@ data:
 
   # Flux defaults
   flux_gitrepo_interval: "10m0s"
-  flux_cluster_branch: "develop"
+  flux_cluster_branch: "main"
   flux_cluster_repo_url: "https://codeberg.org/lukasfriedhoff/flux-cluster.git"
   flux_cluster_repo_secret_name: "codeberg-read"
-  flux_apps_branch: "develop"
+  flux_apps_branch: "main"
   # Ingress-path HA: replica counts enforced with hard node anti-affinity
   # (cloudflared/traefik) and an HPA floor for the k3s-bundled coredns.
   # Single-node clusters must set these to "1".
@@ -163,8 +163,7 @@ data:
   # 30m because the reaper now skips volumes with a backup/restore actually
   # running, instead of inferring liveness from file age.
   longhorn_lock_max_age: "30m"
-  longhorn_backup_bucket: "homelab-longhorn-backups"
-  longhorn_backup_credential_secret: "longhorn-backup-target"
+  longhorn_backup_min_volumes: "1"
   longhorn_recurring_snapshot_cleanup_cron: "0 1 * * *"
   longhorn_recurring_snapshot_retain: "10"
   longhorn_recurring_snapshot_concurrency: "2"
@@ -213,7 +212,8 @@ data:
   garage_node4_path: "/var/lib/garage"
   # Cutover target for S3 consumers: flip a consumer's endpoint from
   # ${object_storage_endpoint} (MinIO) to this once Garage is verified.
-  garage_s3_endpoint: "garage.object-storage.svc.cluster.local:3900"
+  garage_s3_endpoint: &garage "garage.object-storage.svc.cluster.local:3900"
+  monitoring_s3_endpoint: *garage
   authelia_postgres_backup_bucket: "authelia-postgres-backup"
   authelia_postgres_backup_endpoint_url: ""
   authelia_postgres_backup_generation: ""
@@ -739,7 +739,8 @@ data:
   valkey_storage_class_name: "longhorn-ssd-rwo-1r"
 
   # Media stack
-  media_suspend: "false"
+  media_suspend: "true"
+  media_secrets_overlay: "disabled"
   media_timezone: "Europe/Berlin"
   media_puid: "1000"
   media_pgid: "1000"

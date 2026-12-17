@@ -75,6 +75,7 @@ spec:
                 - /bin/sh
                 - -ceu
                 - |
+                  set -o pipefail
                   rebuild_limit="$(kubectl -n longhorn-system get settings.longhorn.io concurrent-replica-rebuild-per-node-limit -o jsonpath='{.value}')"
                   if [ "${rebuild_limit}" = "0" ]; then
                     echo "replica rebuilds are frozen; skipping replica-policy reconciliation"
@@ -94,21 +95,24 @@ spec:
                         | select($storage_class != "")
                         | select($namespace != "")
                         | select($pvc != "")
-                        | [$volume, $storage_class, $namespace, $pvc]
+                        | [$volume, $storage_class, $namespace, $pvc, .metadata.name]
                         | @tsv
                       ' \
-                    | while IFS="$(printf '\t')" read -r volume storage_class namespace pvc; do
-                        policy="$(kubectl -n "${namespace}" get persistentvolumeclaim "${pvc}" \
-                          -o jsonpath='{.metadata.annotations.longhorn\.h4xx\.io/replica-policy}' 2>/dev/null || true)"
+                    | while IFS="$(printf '\t')" read -r volume storage_class namespace pvc pv; do
+                        claim="$(kubectl -n "$namespace" get persistentvolumeclaim "$pvc" -o json)"
+                        if [ "$(printf '%s' "$claim" | jq -er '.spec.volumeName')" != "$pv" ]; then
+                          echo "refusing stale claim binding for $namespace/$pvc" >&2
+                          exit 1
+                        fi
+                        policy="$(printf '%s' "$claim" | jq -er '.metadata.annotations["longhorn.h4xx.io/replica-policy"] // ""')"
+                        override="$(printf '%s' "$claim" | jq -er '.metadata.annotations["longhorn.h4xx.io/replica-count"] // ""')"
                         if [ "${policy}" = "disabled" ]; then
                           echo "skipping ${namespace}/${pvc} (${volume}); replica policy is disabled"
                           continue
                         fi
 
                         target="$(kubectl get storageclass "${storage_class}" \
-                          -o jsonpath='{.parameters.numberOfReplicas}' 2>/dev/null || true)"
-                        override="$(kubectl -n "${namespace}" get persistentvolumeclaim "${pvc}" \
-                          -o jsonpath='{.metadata.annotations.longhorn\.h4xx\.io/replica-count}' 2>/dev/null || true)"
+                          -o jsonpath='{.parameters.numberOfReplicas}')"
                         if [ -n "${override}" ]; then
                           target="${override}"
                         fi
@@ -121,7 +125,7 @@ spec:
                         esac
 
                         current="$(kubectl -n longhorn-system get volumes.longhorn.io "${volume}" \
-                          -o jsonpath='{.spec.numberOfReplicas}' 2>/dev/null || true)"
+                          -o jsonpath='{.spec.numberOfReplicas}')"
                         if [ -z "${current}" ] || [ "${current}" = "${target}" ]; then
                           continue
                         fi

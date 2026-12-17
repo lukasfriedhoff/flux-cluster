@@ -7,17 +7,15 @@ data:
   # Cluster identity
   cluster_environment: testing
   cluster_name: testing-srv3
-  flux_cluster_branch: testing
-  flux_apps_branch: testing
-  logday_branch: testing
   kubernetes_cluster_domain: k8s.testing.h4xx.io
   public_host_suffix: -testing
 
-  # Git sources
-  logday_repo_secret_name: github-read-logday-testing
-  logday_repo_suspend: "false"
-
   # Auth and ingress
+  # The testing Secret supplies users_database.yml. No LLDAP is deployed.
+  authelia_backend_type: file
+  authelia_backend_settings: 'path: "/config/users_database.yml"'
+  authelia_password_reset_disabled: "true"
+  authelia_ldap_password_optional: "true"
   authelia_access_policy: one_factor
   authelia_oidc_policy: one_factor
   authelia_session_cookie_name: authelia_session_testing
@@ -66,7 +64,9 @@ data:
   s3_suspend: "false"
   s3_storage_class_name: testing-longhorn-ssd-rwo-1r
   s3_data_size: 50Gi
-  object_storage_endpoint: s3.object-storage.svc.cluster.local:9000
+  object_storage_endpoint: &minio s3.object-storage.svc.cluster.local:9000
+  # The monitoring charts consume this endpoint on both storage backends.
+  monitoring_s3_endpoint: *minio
 
   # Nix cache and builders
   nix_cache_suspend: "false"
@@ -118,7 +118,9 @@ data:
   nextcloud_postgres_backup_endpoint_url: http://storage01.storage.lab.h4xx.io:9000
   nextcloud_external_photos_enabled: "enabled"
   nextcloud_external_photos_url: https://photos-testing.h4xx.io
+  nextcloud_photos_storage_class_name: testing-longhorn-ssd-rwx-1r
   nextcloud_photos_claim_name: nextcloud-photos-rwx
+  nextcloud_memes_claim_name: nextcloud-photos-rwx
 
   # Shared Nextcloud/Immich folders
   immich_photos_shared_claim_name: immich-photos-rwx
@@ -129,8 +131,12 @@ data:
   # it changes whenever the share-manager is recreated (that broke homelab's
   # immich on 2026-09-28, invisibly, because a dead-IP NFS mount hangs rather
   # than erroring).
-  photos_shared_nfs_server: 10.43.132.82
-  photos_shared_nfs_path: /pvc-66fe26b4-0c17-4d5b-be93-93ab654adf6c
+  photos_shared_nfs_server: &photosServer 10.43.132.82
+  photos_shared_nfs_path: &photosPath /pvc-66fe26b4-0c17-4d5b-be93-93ab654adf6c
+
+  # Memes is a subdirectory of the Photos claim.
+  memes_shared_nfs_server: *photosServer
+  memes_shared_nfs_path: *photosPath
 
   # Immich
   immich_suspend: "false"
@@ -157,7 +163,6 @@ data:
   immich_photos_redis_size: 1Gi
 
   # LogDay
-  logday_suspend: "false"
   logday_image_pull_secret_name: logday-ghcr-pull-testing
   logday_image_pull_policy: Always
   logday_image_tag: SNAPSHOT-20260531
@@ -185,6 +190,8 @@ data:
   moonlight_config_size: 5Gi
 
   # Monitoring
+  status_dashboard_postgres_storage_class_name: testing-longhorn-disk-rwo-1r
+  tempo_kafka_storage_class_name: testing-longhorn-ssd-rwo-1r
   monitoring_storage_class_name: testing-longhorn-nvme-rwo-1r
   monitoring_loki_bucket: testing-loki
   monitoring_mimir_blocks_bucket: testing-mimir-blocks
