@@ -47,3 +47,4 @@ resources:
   - cryo.yaml
   - android.yaml
   - dating.yaml
+  - pctx.yaml

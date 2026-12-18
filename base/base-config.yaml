@@ -964,6 +964,11 @@ data:
   traefik_lan_vip: "10.3.20.40"
   smb_vip: "10.3.20.41"
 
+  # --- pctx (Code Mode MCP gateway; unauthenticated endpoint, LAN VIP only) ---
+  pctx_suspend: "true"
+  pctx_version: "1.0.0"
+  pctx_vip: "10.3.20.49"
+
   # --- ddnss-ingress (ionos1 -> wg -> haproxy -> traefik) ---
   ddnss_ingress_suspend: "true"
   ddnss_ingress_namespace: "ddnss-ingress"
