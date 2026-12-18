@@ -7,7 +7,7 @@ metadata:
 spec:
   interval: ${flux_gitrepo_interval:=10m0s}
   ref:
-    branch: ${flux_cluster_branch:=develop}
+    branch: ${flux_cluster_branch:=main}
   secretRef:
     name: ${flux_cluster_repo_secret_name:=github-read-flux-cluster}
   timeout: 60s

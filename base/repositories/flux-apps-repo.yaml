@@ -7,7 +7,7 @@ metadata:
 spec:
   interval: ${flux_gitrepo_interval:=10m0s}
   ref:
-    branch: ${flux_apps_branch:=develop}
+    branch: ${flux_apps_branch:=main}
   secretRef:
     name: ${flux_apps_repo_secret_name:=github-read-flux-apps}
   url: ${flux_apps_repo_url:=https://github.com/lukasfriedhoff/flux-apps.git}

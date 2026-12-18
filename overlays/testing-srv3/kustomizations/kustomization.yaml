@@ -3,3 +3,46 @@ kind: Kustomization
 resources:
   - ../../../base/kustomizations/
   - longhorn-node-config.yaml
+patches:
+  # No testing S3 credentials or backup endpoints for these three databases.
+  # Remove these exclusions together when provisioning their backups.
+  - target:
+      kind: Kustomization
+      name: (authelia|hydra|status-dashboard)-app
+    patch: |-
+      - op: add
+        path: /spec/patches
+        value:
+          - target:
+              group: postgresql.cnpg.io
+              kind: Cluster
+            patch: |-
+              - op: remove
+                path: /spec/backup
+          - target:
+              group: postgresql.cnpg.io
+              kind: ScheduledBackup
+            patch: |-
+              apiVersion: postgresql.cnpg.io/v1
+              kind: ScheduledBackup
+              metadata:
+                name: unused
+              $patch: delete
+          - target:
+              group: batch
+              kind: Job
+              name: .*-postgres-backup-bucket-bootstrap
+            patch: |-
+              apiVersion: batch/v1
+              kind: Job
+              metadata:
+                name: unused
+              $patch: delete
+  - target:
+      kind: Kustomization
+      name: monitoring-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: s3-app

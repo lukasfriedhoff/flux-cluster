@@ -1,13 +1,14 @@
 ---
 # Private repository holding the media stack, split out of flux-apps so that
 # repo can be published. Defaults are inert: clusters that do not run media
-# leave flux_app_media_suspend at true and never resolve this source.
+# leave media_suspend at true and never resolve this source.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
   name: flux-app-media
   namespace: flux-system
 spec:
+  suspend: ${media_suspend:=true}
   interval: ${flux_gitrepo_interval:=10m0s}
   ref:
     branch: ${flux_app_media_branch:=main}

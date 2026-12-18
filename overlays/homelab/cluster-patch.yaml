@@ -9,10 +9,8 @@ data:
   mimir_distributor_requests_memory: "1Gi"
   mimir_distributor_limits_memory: "4Gi"
   # Git sources
-  flux_cluster_branch: main
   flux_cluster_repo_url: https://codeberg.org/lukasfriedhoff/flux-cluster.git
   flux_cluster_repo_secret_name: codeberg-read
-  flux_apps_branch: main
   flux_apps_repo_url: https://codeberg.org/lukasfriedhoff/flux-apps.git
   flux_apps_repo_secret_name: codeberg-read
   logday_branch: main
@@ -335,6 +333,8 @@ data:
   arr_media_replica_count: "!!str 3"
   jellyfin_gpu_enabled: "true"
   jellyfin_gpu_privileged: "true"
+  media_suspend: "false"
+  media_secrets_overlay: homelab
   media_private_trackers_secret_enabled: "true"
   qbittorrent_replicas: "1"
   qbittorrent_vpn_endpoint_cidr: "146.70.237.130/32"
