@@ -116,7 +116,7 @@ data:
   # Sized for srv9 (64 cores, 220Gi). The low CPU request lets production win
   # under contention; the 16Gi memory request keeps the pod off srv8 (~15Gi),
   # which the memory limit could otherwise take down.
-  nix_remote_builder_limits_cpu: "24"
+  nix_remote_builder_limits_cpu: "16"
   nix_remote_builder_limits_memory: 48Gi
   nix_remote_builder_requests_memory: 16Gi
   hydra_replicas: "1"
