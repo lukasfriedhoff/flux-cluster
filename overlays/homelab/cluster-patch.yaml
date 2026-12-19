@@ -113,6 +113,12 @@ data:
   authelia_postgres_backup_server_name: authelia-postgres-prod-g20260801
   nix_remote_builder_suspend: "false"
   nix_remote_builder_external_traffic_policy: Cluster
+  # Sized for srv9 (64 cores, 220Gi). The low CPU request lets production win
+  # under contention; the 16Gi memory request keeps the pod off srv8 (~15Gi),
+  # which the memory limit could otherwise take down.
+  nix_remote_builder_limits_cpu: "24"
+  nix_remote_builder_limits_memory: 48Gi
+  nix_remote_builder_requests_memory: 16Gi
   hydra_replicas: "1"
   # Hydra uploaded to Attic but never read from it: the base default lists
   # only cache.nixos.org, so `nix config show` resolved substituters to
