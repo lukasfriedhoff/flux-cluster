@@ -1197,7 +1197,7 @@ data:
   pretalx_alias_host: "cfp"
   pretalx_url_host: "cfp.hackimpott.de"
   pretalx_event_alias_host: "pretalx.hackimpott.de"
-  pretalx_mail_from: "cfp@hackimpott.de"
+  pretalx_mail_from: "tickets@hackimpott.de"
 
   # --- Stalwart mailstack (complete mail for hackimpott.de) ---
   # Phase 1: core server, suspended by default; overlay flips it on.
