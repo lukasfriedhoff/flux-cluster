@@ -700,7 +700,7 @@ data:
   matrix_mas_suspend: "true"
   matrix_mas_preflight_suspend: "true"
   matrix_mas_cutover_suspend: "true"
-  matrix_mas_image: "ghcr.io/element-hq/matrix-authentication-service:1.28.0@sha256:494c67f08ee8344368f4ed336611dea02b26c4e058bf37a212d090d50b612659"
+  matrix_mas_image: "ghcr.io/element-hq/matrix-authentication-service:1.31.1@sha256:35d46757d2f2848c648c497ad0ad1a3bbb34e21034d6fd49a8e75046e63c6255"
   matrix_mas_replicas: "0"
   matrix_mas_synapse_kind: "synapse_read_only"
   matrix_mas_upstream_provider_id: "01K1ZQ2A9S7F4P8K6W3C5D0R1T"
