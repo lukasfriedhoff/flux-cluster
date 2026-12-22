@@ -35,6 +35,14 @@
         "docker.io/alpine/k8s"
       ],
       "allowedVersions": "<1.39"
+    },
+    {
+      "description": "kubectl must stay within one minor of the k3s API server (v1.36, pinned in the nix repo kubernetes module). alpine/k8s 1.38 is two minors ahead = outside the supported skew. Raise this cap together with the k3s version.",
+      "matchPackageNames": [
+        "alpine/k8s",
+        "docker.io/alpine/k8s"
+      ],
+      "allowedVersions": "<1.38"
     }
   ]
 }
