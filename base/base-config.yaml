@@ -1207,7 +1207,7 @@ data:
   stalwart_suspend: "true"
   stalwart_mail_hostname: "mail.hackimpott.de"
   stalwart_replicas: "1"
-  stalwart_image_tag: "v0.16.25"
+  stalwart_image_tag: "v0.16.27"
   stalwart_blob_bucket: "stalwart-blobs"
   # kryomat (Cryo Chamber automation, namespace cryo; repo
   # git.h4xx.io/lukasf/kryomat, read via its Codeberg mirror). Both the source
