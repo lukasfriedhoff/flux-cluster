@@ -605,7 +605,7 @@ data:
   matrix_suspend: "true"
   # Digest-pinned (was bare "latest"): a moved :latest digest + Always pull
   # policy ImagePullBackOff'd the homeserver on 2026-09-10. Bump via Renovate.
-  matrix_synapse_image_tag: "v1.164.1@sha256:fa4aa980f279bcf26d4e7ecc2a2c9a701c73f2ebe8841da9bdcf3b2fdf693d75"
+  matrix_synapse_image_tag: "v1.167.1@sha256:7349ce7195d8154b9aa1ba683cbae695d94b8eae172819bd3b372b94f2eb0550"
   matrix_element_image_tag: "latest"
   # Was pinned to a :latest digest, which upstream garbage collected on
   # 2026-08-07 — the bridge then sat in ImagePullBackOff for ~5h (1253 pull
