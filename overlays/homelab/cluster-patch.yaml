@@ -30,10 +30,11 @@ data:
   # hard-mounts it as a CharDevice hostPath. /dev/null over /dev/null is a no-op.
   ha_thread_serial: "/dev/null"
   ha_thread_radio_url: "spinel+hdlc+forkpty:///usr/bin/python3?forkpty-arg=/otbr-bridge/bridge.py&forkpty-arg=10.1.30.15&forkpty-arg=3333"
-  # matter-js fork (8.1.2) derives a different fabric from the same chip
-  # storage; the VM addon ran home-assistant-libs 8.1.1 - stay on that
-  # lineage for fabric continuity (4 commissioned nodes).
-  ha_matter_image: "ghcr.io/home-assistant-libs/python-matter-server:8.1.0"
+  # matterjs-server (upstream successor of python-matter-server, archived at
+  # 8.1.2) migrates chip.json + <compressed-fabric-id>.json in place on first
+  # start; fabric selection is the same --vendorid/--fabricid pair. Rollback:
+  # Longhorn snapshot matter-pre-matterjs-20261222 + the 8.1.0 image.
+  ha_matter_image: "ghcr.io/matter-js/matterjs-server:1.6.2"
   ha_otbr_replicas: "1"
   ha_matter_replicas: "1"
 
