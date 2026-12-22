@@ -1285,8 +1285,8 @@ data:
   dating_automation_mode: "auto-vision"
   dating_automation_cards: "15"
   dating_automation_ethnicity_preference: "soft"
-  dating_automation_broker_url: "http://phone-broker-emulator.android.svc.cluster.local:8080"
-  dating_automation_adb_connect: "android-emulator.android.svc.cluster.local:5555"
+  dating_automation_broker_url: "http://phone-broker-oneplus8.android.svc.cluster.local:8080"
+  dating_automation_adb_connect: "10.1.90.7:5555"
   dating_automation_storage_class_name: "longhorn-ssd-rwo-2r"
   dating_automation_profiles_size: "10Gi"
   # --- dating persistence (apps/dating-automation/postgres.yaml, Garage) ------
