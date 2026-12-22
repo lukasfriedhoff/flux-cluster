@@ -796,7 +796,8 @@ data:
   prowlarr_default_seed_ratio: ""
   qbit_manage_cron: "45 */6 * * *"
   qbit_manage_dry_run: "True"
-  qbit_manage_image_tag: "v4.14.0"
+  # renovate: datasource=docker depName=ghcr.io/stuffanthings/qbit_manage
+  qbit_manage_image_tag: "v5.0.0"
   qbit_manage_suspended: "true"
 
   # Moonlight Web
