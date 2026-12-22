@@ -44,6 +44,10 @@ data:
   # automation, controlled via noVNC behind Authelia. Verified image on tux
   # was blocked by a full disk, so the cluster deployment is the test.
   android_emulator_suspend: "false"
+  # Requests sized to measured use (14d peak 0.47 cores, runs included); the
+  # 10-core limit still covers boot and app bursts. The base default of 4
+  # cores fed KubeCPUOvercommit.
+  android_emulator_requests_cpu: "500m"
   # phone-broker-emulator: the lease authority in front of the emulator.
   phone_broker_suspend: "false"
   # dating-automation: PVC + CronJob exist; the CronJob itself stays suspended
@@ -365,7 +369,9 @@ data:
   # Software mode (no GPU, see flux-apps apps/selkies-desktop): Pixman /
   # llvmpipe compositing plus x264 encoding live on the CPU, so give the
   # desktop real headroom on the 64-core performance node.
-  selkies_requests_cpu: "2000m"
+  # Requests sized to measured use (30d peak 0.18 cores), limits keep the
+  # headroom: the 2-core reservation fed KubeCPUOvercommit for an idle desktop.
+  selkies_requests_cpu: "250m"
   selkies_limits_cpu: "8000m"
   selkies_requests_memory: "2Gi"
   selkies_limits_memory: "8Gi"
