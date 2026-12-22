@@ -989,7 +989,7 @@ data:
   icarus_suspend: "true"
   reflector_suspend: "true"
   obsidian_livesync_suspend: "true"
-  obsidian_couchdb_image: "docker.io/library/couchdb:3.5.3"
+  obsidian_couchdb_image: "docker.io/library/couchdb:3.5.4"
   obsidian_storage_class: "longhorn-ssd-rwo-2r"
   obsidian_data_size: "10Gi"
   obsidian_secret_name: "couchdb-admin"
@@ -1011,14 +1011,14 @@ data:
   lldap_postgres_backup_retention: "30d"
   lldap_postgres_backup_cron: "0 0 3 * * *"
   backrest_suspend: "true"
-  backrest_image: "docker.io/garethgeorge/backrest:v1.14.1-alpine"
+  backrest_image: "docker.io/garethgeorge/backrest:v1.15.1-alpine"
   backrest_storage_class: "longhorn-ssd-rwo-1r"
   backrest_state_size: "5Gi"
   home_automation_suspend: "true"
   ha_node: "srv9"
   ha_storage_class: "longhorn-ssd-rwo-1r"
   ha_image: "docker.io/homeassistant/home-assistant:stable"
-  ha_mosquitto_image: "docker.io/library/eclipse-mosquitto:2.1.2-alpine"
+  ha_mosquitto_image: "docker.io/library/eclipse-mosquitto:2.1.4-alpine"
   ha_zigbee2mqtt_image: "docker.io/koenkk/zigbee2mqtt:2.14.3"
   ha_zigbee2mqtt_replicas: "0"
   ha_config_size: "10Gi"
@@ -1062,9 +1062,9 @@ data:
   icarus_backup_keep_hourly: "24"
   icarus_backup_keep_daily: "14"
   icarus_backup_keep_weekly: "8"
-  icarus_olivetin_image: "ghcr.io/olivetin/olivetin:3000.21.0"
+  icarus_olivetin_image: "ghcr.io/olivetin/olivetin:3000.24.3"
   icarus_filebrowser_image: "docker.io/filebrowser/filebrowser:v2.63.23"
-  icarus_kubectl_image: "docker.io/alpine/k8s:1.35.10"
+  icarus_kubectl_image: "docker.io/alpine/k8s:1.36.8"
 
   # Valheim dedicated server (upstream image via the Harbor ghcr proxy-cache;
   # see flux-apps/apps/valheim). Suspended by default in base.
@@ -1105,10 +1105,10 @@ data:
   valheim_backup_cron: "15 4 * * *"
   valheim_backup_keep_daily: "14"
   valheim_backup_keep_weekly: "8"
-  valheim_restic_image: "restic/restic:0.19.1"
-  valheim_olivetin_image: "ghcr.io/olivetin/olivetin:3000.21.0"
+  valheim_restic_image: "restic/restic:0.20.0"
+  valheim_olivetin_image: "ghcr.io/olivetin/olivetin:3000.24.3"
   valheim_filebrowser_image: "docker.io/filebrowser/filebrowser:v2.63.23"
-  valheim_kubectl_image: "docker.io/alpine/k8s:1.35.10"
+  valheim_kubectl_image: "docker.io/alpine/k8s:1.36.8"
 
   # tf-game: "Deploy Day" booth web game (game_tf2026 repo; Phaser PWA + API +
   # bundled PostgreSQL). The Helm chart ships inside the game repo, so it has a
@@ -1179,13 +1179,13 @@ data:
   # Keyboard-driven start page (trial) + declarative launcher (trial).
   nextdash_suspend: "true"
   nextdash_host: "nextdash"
-  nextdash_image_tag: "v1.23.0"
+  nextdash_image_tag: "v1.36.0"
   nextdash_data_size: "1Gi"
   nextdash_storage_class_name: "longhorn-ssd-rwo-1r"
   homepage_suspend: "true"
   homepage_host: "homepage"
   homepage_domain: "h4xx.io"
-  homepage_image_tag: "v2.7.0"
+  homepage_image_tag: "v2.10.0"
   pretix_suspend: "true"
   pretix_primary_host: "pretix"
   pretix_alias_host: "tickets"
@@ -1235,7 +1235,7 @@ data:
   # srv9: software rendering, so per-core speed decides (Xeon Gold 6226R vs
   # srv1's E5-2620 v4), and it holds a replica of the volume (SSD tier).
   android_emulator_node: "srv9"
-  android_emulator_initcontainer_image: "alpine:3.23"
+  android_emulator_initcontainer_image: "alpine:3.25"
   android_emulator_adbkey_secret: "android-emulator-adbkey"
   # 6 vCPUs / 6 GB guest: the AVD default (3 / 2 GB) left the Play image 600 MB
   # deep in swap. Limits cover the guest plus qemu and the software renderer.
