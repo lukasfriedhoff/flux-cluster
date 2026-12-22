@@ -1278,12 +1278,13 @@ data:
   # dating-automation (apps/dating-automation in flux-apps): CronJob behind the
   # broker lease. Suspended until Bumble is installed and logged in on the device.
   dating_automation_suspend: "true"
-  dating_automation_image: "harbor.h4xx.io/library/dating-automation:sha-0115d321"
+  dating_automation_image: "harbor.h4xx.io/library/dating-automation:sha-9f95c282"
   dating_automation_cronjob_suspend: "true"
   dating_automation_schedule: "15 9,13,19 * * *"
   dating_automation_app: "bumble"
   dating_automation_mode: "auto-vision"
   dating_automation_cards: "15"
+  dating_automation_ethnicity_preference: "soft"
   dating_automation_broker_url: "http://phone-broker-emulator.android.svc.cluster.local:8080"
   dating_automation_adb_connect: "android-emulator.android.svc.cluster.local:5555"
   dating_automation_storage_class_name: "longhorn-ssd-rwo-2r"
