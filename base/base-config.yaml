@@ -484,7 +484,7 @@ data:
   # same var feeds immich-server and immich-machine-learning, whose digests differ.
   # Server DB migrations are forward-only: roll back by restoring the CNPG backup.
   # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
-  immich_image_tag: "v3.4.3"
+  immich_image_tag: "v4.0.1"
   immich_timezone: "Europe/Berlin"
   immich_oidc: "none"
   immich_oidc_client_id: "immich"
