@@ -19,6 +19,13 @@ data:
   cloudflare_tunnel_id: "03ed4283-aa2e-4781-8236-fd69a38e130a"
   cloudflare_tunnel_hostname: "03ed4283-aa2e-4781-8236-fd69a38e130a.cfargotunnel.com"
   cloudflare_tunnel_secret_name: "cloudflare-tunnel-credentials"
+  # Second tunnel "homelab-kiosk": its connectors run only on srv4 at the
+  # kiosk site and serve only the workloads that live there (Jellyfin), so
+  # their traffic leaves through kiosk's own uplink instead of crossing the
+  # site-to-site tunnel to traefik at Hiesfelder.
+  cloudflare_kiosk_tunnel_id: "91186869-ca4c-49fb-8a6b-a5cf49ed5416"
+  cloudflare_kiosk_tunnel_hostname: "91186869-ca4c-49fb-8a6b-a5cf49ed5416.cfargotunnel.com"
+  cloudflare_kiosk_tunnel_secret_name: "cloudflare-tunnel-credentials-kiosk"
 
   # Flux defaults
   flux_gitrepo_interval: "10m0s"
