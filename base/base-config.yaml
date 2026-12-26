@@ -759,7 +759,7 @@ data:
   metube_clear_completed_after: "604800"
   metube_config_size: "2Gi"
   # renovate: datasource=docker depName=ghcr.io/alexta69/metube
-  metube_image_tag: "2026.12.17"
+  metube_image_tag: "2026.12.25"
   metube_max_concurrent_downloads: "2"
   metube_memory_limit: "2Gi"
   metube_memory_request: "128Mi"
