@@ -5,6 +5,7 @@ resources:
   # - infra/ceph-csi.yaml
   - infra/icarus.yaml
   - infra/valheim.yaml
+  - infra/agent-sandbox.yaml
   - infra/kryomat.yaml
   - infra/android-emulator.yaml
   - infra/phone-broker.yaml
