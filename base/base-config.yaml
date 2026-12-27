@@ -915,7 +915,7 @@ data:
   harbor_admin_secret_name: "harbor-admin"
   harbor_trivy_enabled: "true"
   harbor_registry_storage_class_name: "longhorn-ssd-rwo-1r"
-  harbor_registry_size: "100Gi"
+  harbor_registry_size: "200Gi"
   harbor_aux_storage_class_name: "longhorn-ssd-rwo-1r"
   harbor_joblog_size: "2Gi"
   harbor_redis_size: "2Gi"
