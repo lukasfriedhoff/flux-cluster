@@ -658,6 +658,11 @@ data:
   matrix_discord_image: "harbor.h4xx.io/mautrix/discord"
   # renovate: datasource=docker depName=harbor.h4xx.io/mautrix/discord
   matrix_discord_image_tag: "v0.7.7@sha256:d8ebcf17cec487a3ebd85a2a567f21ea006a69c5888c2f2445467dfa0aed3a40"
+  # mautrix-irc for ICCCQ (icccq.net), main build with the WebSocket patches
+  # from mautrix-images patches/irc. Digest-pinned like the other bridges.
+  matrix_irc_image: "harbor.h4xx.io/mautrix/irc"
+  # renovate: datasource=docker depName=harbor.h4xx.io/mautrix/irc
+  matrix_irc_image_tag: "main-f125731c@sha256:f9805db5d89270cbfec8315cf7d52a05e478a18267b7197a6a733d02485adc14"
   matrix_server_name: "matrix.h4xx.io"
   matrix_public_hostname: "matrix.h4xx.io"
   matrix_public_baseurl: "https://matrix.h4xx.io"
