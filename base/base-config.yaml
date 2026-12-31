@@ -825,7 +825,7 @@ data:
 
   # Selkies cloud desktop (nix-built image from harbor.h4xx.io/library)
   selkies_suspend: "true"
-  selkies_image_tag: "2026-12-29-s0bn7ia7"
+  selkies_image_tag: "2026-12-31-0p6issmr"
   selkies_user: "lukasf"
   selkies_requests_cpu: "500m"
   selkies_requests_memory: "1Gi"
