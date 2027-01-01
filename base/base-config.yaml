@@ -638,26 +638,23 @@ data:
   # v26.10 (2026-11-02) after the LID-migration pre-flight: 140 renamed-server DM rooms were
   # detached with scripts/preflight-matrix-whatsapp-lid-migration.sh (bridge parked, backup
   # whatsappdb-pre-majors-20261101). Future bumps: run the pre-flight first if it reports blocked DMs.
-  # build 8df44e20 = v0.2610.0 + 3 lhns ghost-name guard patches (mautrix-images PR #1)
-  matrix_whatsapp_image_tag: "v0.2610.0@sha256:adf77334ac5c63b957ff80409a74a868fccd1b25220742425866191f1cebb884"
+  # build b79ad1f1 = v0.2612.0 + 3 lhns ghost-name guard patches (mautrix-images PR #1)
+  matrix_whatsapp_image_tag: "v0.2612.0@sha256:5b66189271b03fe18085d4788f16b60982c479ce1da6b137100389fc24ec0dc6"
   # bridgev2 (megabridge). Digest-pinned like whatsapp; this digest is the
   # same image that migrated telegramdb to bridgev2 (schema v30) and is cached
   # on all nodes.
   matrix_telegram_image: "harbor.h4xx.io/mautrix/telegram"
   # renovate: datasource=docker depName=harbor.h4xx.io/mautrix/telegram
-  matrix_telegram_image_tag: "v0.2610.0@sha256:98af7402085e883f1723806dac713507a994f41d623f6bd89112a854e89e1ea2"
-  # Branch build of upstream main (34b4187e, 2026-11-05) from mautrix-images:
-  # Signal-Server v20261104 requires uploadLength on the upload form, v26.10
-  # fails every Matrix->Signal attachment with HTTP 400 (fix e2e994f, #703).
-  # Switch to the v0.2611.0 tag once released (~2026-11-16); until then the
-  # tag is not semver, so Renovate cannot propose updates for it.
+  matrix_telegram_image_tag: "v0.2612.0@sha256:b9652ccb00c0dd3c91ee834cc531854011f299882d78454099543ca4aeb9462e"
+  # Release build. v0.2611.0+ carries the uploadLength fix Signal's server
+  # requires for attachments.
   matrix_signal_image: "harbor.h4xx.io/mautrix/signal"
   # renovate: datasource=docker depName=harbor.h4xx.io/mautrix/signal
-  matrix_signal_image_tag: "main-34b4187e@sha256:c927a35c0838eaf6118594b875fd944b051a059718f07a1ccdc74ef79b72f669"
+  matrix_signal_image_tag: "v0.2612.0@sha256:aae3f3e24d1755c26c6b06905d9676ae12e987db277d8e30d30496f378dc4866"
   # bridgev2 (mautrix-discord v0.7.x line). Digest-pinned like whatsapp/telegram.
   matrix_discord_image: "harbor.h4xx.io/mautrix/discord"
   # renovate: datasource=docker depName=harbor.h4xx.io/mautrix/discord
-  matrix_discord_image_tag: "v0.7.7@sha256:d8ebcf17cec487a3ebd85a2a567f21ea006a69c5888c2f2445467dfa0aed3a40"
+  matrix_discord_image_tag: "v0.7.8@sha256:b55589e8cefc0c0bcd089280b403ce51a399853caa514e397d9682228f065ce1"
   # mautrix-irc for ICCCQ (icccq.net), main build with the WebSocket patches
   # from mautrix-images patches/irc. Digest-pinned like the other bridges.
   matrix_irc_image: "harbor.h4xx.io/mautrix/irc"
