@@ -8,6 +8,11 @@ data:
   # (2026-08-25); doubled.
   mimir_distributor_requests_memory: "1Gi"
   mimir_distributor_limits_memory: "4Gi"
+  # Traefik LAN VIP uses Cluster traffic policy. The socket peer may
+  # be a forwarding node at either site or a directly routed VPN client.
+  traefik_dashboard_lan_cidr: "10.3.30.0/24"
+  traefik_dashboard_remote_cidr: "10.1.30.0/24"
+  traefik_dashboard_vpn_cidr: "10.1.90.0/24"
   # Git sources
   flux_cluster_repo_url: https://codeberg.org/lukasfriedhoff/flux-cluster.git
   flux_cluster_repo_secret_name: codeberg-read
