@@ -7,6 +7,7 @@ spec:
   suspend: ${blog_suspend:=true}
   dependsOn:
     - name: namespaces
+    - name: secrets
     - name: cert-manager-app
     - name: traefik-app
     - name: authelia-app

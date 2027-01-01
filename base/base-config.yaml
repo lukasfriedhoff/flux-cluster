@@ -399,12 +399,14 @@ data:
   # Static blog (blog.<domain>), image built by its own repo's CI.
   blog_suspend: "true"
   blog_namespace: "blog"
-  blog_image_repository: "harbor.h4xx.io/library/homelab-blog"
+  blog_image_repository: "harbor.h4xx.io/blog/homelab-blog"
+  # SOPS secret with the pull-only robot of the private Harbor project.
+  blog_image_pull_secret: "blog-harbor-pull"
   # CI pushes only immutable sha- tags; pin one in the overlay.
   blog_image_tag: "latest"
   blog_replicas: "2"
-  # Website behind the Authelia login. This does not protect the image: it can
-  # be pulled anonymously while its Harbor project is public.
+  # Website behind the Authelia login. The image holds the same content, so its
+  # Harbor project is private too.
   # Public website: "blog-public@kubernetescrd". An empty string does not work,
   # Flux falls back to this default.
   blog_ingress_middlewares: "traefik-authelia-forwardauth-redirect@kubernetescrd"
