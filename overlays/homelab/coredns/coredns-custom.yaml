@@ -10,11 +10,12 @@ data:
       cache 30
       forward . 10.3.30.1 10.0.10.1
     }
+  # Ordinary pod HTTPS must use the listener without PROXY protocol trust.
   nextcloud.override: |-
-    rewrite name exact nextcloud.${delegating_domain} traefik.traefik.svc.cluster.local
+    rewrite name exact nextcloud.${delegating_domain} traefik-internal.traefik.svc.cluster.local
   # In-cluster pushes/pulls must bypass the CF tunnel (~100MB body cap kills
   # image layer pushes); LAN clients get the same via the MikroTik DNS static.
   harbor.override: |-
-    rewrite name exact harbor.${delegating_domain} traefik.traefik.svc.cluster.local
+    rewrite name exact harbor.${delegating_domain} traefik-internal.traefik.svc.cluster.local
   git.override: |-
-    rewrite name exact git.${delegating_domain} traefik.traefik.svc.cluster.local
+    rewrite name exact git.${delegating_domain} traefik-internal.traefik.svc.cluster.local
