@@ -251,6 +251,9 @@ data:
   attic_namespace: "nix-cache"
   attic_service_name: "attic"
   attic_service_port: "8080"
+  # Second atticd in the Attic pod, without a configured api-endpoint, for
+  # uploaders inside the cluster. See hydra_attic_server below.
+  attic_internal_service_port: "8081"
   attic_image: "ghcr.io/zhaofengli/attic:latest"
   attic_image_pull_policy: "IfNotPresent"
   attic_replicas: "1"
@@ -335,7 +338,14 @@ data:
   hydra_attic_upload_secret_name: "hydra-attic-upload-token"
   hydra_attic_upload_token_key: "token"
   hydra_github_credentials_secret_name: "hydra-github-read-token"
-  hydra_attic_server: "http://attic.nix-cache.svc.cluster.local:8080"
+  # Attic's in-cluster upload port, not 8080. `attic push` uploads to the
+  # api-endpoint the server advertises, not to the URL it logged in with.
+  # Port 8080 advertises the public URL, so every NAR went through the
+  # Cloudflare tunnel and anything past ~100 MB came back 413. Port 8081
+  # advertises the address the client used to reach it. Going through
+  # Traefik in-cluster instead is not an option: its traefik-proxy-peers
+  # NetworkPolicy refuses pods on websecure.
+  hydra_attic_server: "http://attic.nix-cache.svc.cluster.local:8081"
   hydra_attic_cache: "homelab"
   # Codeberg is an external push mirror of the Forgejo primary (git.h4xx.io);
   # Hydra must not build from in-cluster infrastructure.
