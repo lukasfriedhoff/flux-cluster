@@ -6,6 +6,29 @@ resources:
   - longhorn-replica-policy.yaml
   - flux-webhook.yaml
 patches:
+  # Node-local VIP connections crossing Flannel use the node's flannel.1
+  # address. Admit only those verified /32s, never the surrounding pod CIDR.
+  - target:
+      kind: Kustomization
+      name: traefik-app
+    patch: |-
+      - op: add
+        path: /spec/patches
+        value:
+          - target:
+              kind: NetworkPolicy
+              name: traefik-proxy-peers
+              namespace: traefik
+            patch: |-
+              - op: add
+                path: /spec/ingress/-
+                value:
+                  ports: [{protocol: TCP, port: websecure}]
+                  from:
+                    - ipBlock: {cidr: 10.42.3.0/32}
+                    - ipBlock: {cidr: 10.42.0.0/32}
+                    - ipBlock: {cidr: 10.42.1.0/32}
+                    - ipBlock: {cidr: 10.42.2.0/32}
   - target:
       kind: Kustomization
       name: matrix-app
