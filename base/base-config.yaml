@@ -396,6 +396,15 @@ data:
   sitemap_suspend: "true"
   sitemap_namespace: "sitemap"
   sitemap_replicas: "2"
+  # Static blog (blog.<domain>), image built by its own repo's CI.
+  blog_suspend: "true"
+  blog_namespace: "blog"
+  blog_image_repository: "harbor.h4xx.io/library/homelab-blog"
+  blog_image_tag: "latest"
+  blog_replicas: "2"
+  # Behind the Authelia login. Public: "blog-public@kubernetescrd". An empty
+  # string does not work, Flux falls back to this default.
+  blog_ingress_middlewares: "traefik-authelia-forwardauth-redirect@kubernetescrd"
   status_dashboard_suspend: "true"
   status_dashboard_namespace: "status-dashboard"
   status_dashboard_host: "status.h4xx.io"

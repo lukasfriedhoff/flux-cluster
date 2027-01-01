@@ -43,6 +43,7 @@ resources:
   - backrest.yaml
   - home-automation.yaml
   - sitemap.yaml
+  - blog.yaml
   - tf-game.yaml
   - cryo.yaml
   - android.yaml
