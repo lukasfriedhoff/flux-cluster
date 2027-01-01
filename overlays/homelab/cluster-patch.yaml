@@ -390,10 +390,9 @@ data:
   backrest_suspend: "false"
   # Landing page for family/friends: one login, then links to everything.
   sitemap_suspend: "false"
-  # Static blog, suspended by the base default until its first image exists.
-  # To enable, set both in one commit, with the sha- tag pushed by CI:
-  # blog_suspend: "false"
-  # blog_image_tag: "sha-<commit>"
+  # Static blog; publish by setting the sha- tag its CI pushed.
+  blog_suspend: "false"
+  blog_image_tag: "sha-67eefa8c"
   # Serve it without a login:
   # blog_ingress_middlewares: "blog-public@kubernetescrd"
   home_automation_suspend: "false"
