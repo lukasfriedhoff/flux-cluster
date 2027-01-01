@@ -396,7 +396,7 @@ data:
   sitemap_suspend: "false"
   # Static blog; publish by setting the sha- tag its CI pushed.
   blog_suspend: "false"
-  blog_image_tag: "sha-946716bf"
+  blog_image_tag: "sha-27c36344"
   # Serve it without a login:
   # blog_ingress_middlewares: "blog-public@kubernetescrd"
   home_automation_suspend: "false"
