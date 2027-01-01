@@ -311,7 +311,7 @@ data:
   nix_remote_builder_storage_class_name: "longhorn-disk-rwo-1r"
   nix_remote_builder_storage_size: "100Gi"
   nix_remote_builder_nix_store_storage_class_name: "longhorn-disk-rwo-1r"
-  nix_remote_builder_nix_store_size: "250Gi"
+  nix_remote_builder_nix_store_size: "500Gi"
   nix_remote_builder_requests_cpu: "500m"
   nix_remote_builder_requests_memory: "512Mi"
   nix_remote_builder_requests_ephemeral_storage: "512Mi"
