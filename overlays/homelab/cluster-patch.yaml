@@ -390,11 +390,11 @@ data:
   backrest_suspend: "false"
   # Landing page for family/friends: one login, then links to everything.
   sitemap_suspend: "false"
-  blog_suspend: "false"
-  # PLACEHOLDER: replace with the tag pushed by the first CI build before
-  # merging. No such image exists, so the pods would sit in ImagePullBackOff.
-  blog_image_tag: "REPLACE-WITH-FIRST-CI-TAG"
-  # Uncomment to publish the blog without a login:
+  # Static blog, suspended by the base default until its first image exists.
+  # To enable, set both in one commit, with the sha- tag pushed by CI:
+  # blog_suspend: "false"
+  # blog_image_tag: "sha-<commit>"
+  # Serve it without a login:
   # blog_ingress_middlewares: "blog-public@kubernetescrd"
   home_automation_suspend: "false"
   icarus_node: "srv9"

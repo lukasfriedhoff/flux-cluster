@@ -400,10 +400,13 @@ data:
   blog_suspend: "true"
   blog_namespace: "blog"
   blog_image_repository: "harbor.h4xx.io/library/homelab-blog"
+  # CI pushes only immutable sha- tags; pin one in the overlay.
   blog_image_tag: "latest"
   blog_replicas: "2"
-  # Behind the Authelia login. Public: "blog-public@kubernetescrd". An empty
-  # string does not work, Flux falls back to this default.
+  # Website behind the Authelia login. This does not protect the image: it can
+  # be pulled anonymously while its Harbor project is public.
+  # Public website: "blog-public@kubernetescrd". An empty string does not work,
+  # Flux falls back to this default.
   blog_ingress_middlewares: "traefik-authelia-forwardauth-redirect@kubernetescrd"
   status_dashboard_suspend: "true"
   status_dashboard_namespace: "status-dashboard"
