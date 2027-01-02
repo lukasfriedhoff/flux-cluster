@@ -68,4 +68,3 @@ resources:
   - infra/sitemap.yaml
   - infra/blog.yaml
   - infra/pctx.yaml
-  # - tf-game.yaml  # disabled: game-tf2026 source removed
