@@ -399,6 +399,13 @@ data:
   blog_image_tag: "sha-c938b4bc"
   # Serve it without a login:
   # blog_ingress_middlewares: "blog-public@kubernetescrd"
+  # Deploy Day, the game at deployday.h4xx.io. Not live: suspended by the base
+  # default. To publish it, first add the four secrets named in
+  # base/base-config.yaml, then set:
+  # deploy_day_suspend: "false"
+  # deploy_day_version: "<release pushed by the game's CI>"
+  deploy_day_postgres_instances: "3"
+  deploy_day_postgres_backup_endpoint_url: http://backup.h4xx.io:9000
   home_automation_suspend: "false"
   icarus_node: "srv9"
   valheim_suspend: "false"

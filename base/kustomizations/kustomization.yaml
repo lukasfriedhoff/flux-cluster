@@ -67,4 +67,5 @@ resources:
   - infra/selkies-desktop.yaml
   - infra/sitemap.yaml
   - infra/blog.yaml
+  - infra/deploy-day.yaml
   - infra/pctx.yaml

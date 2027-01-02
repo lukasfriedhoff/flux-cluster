@@ -418,6 +418,47 @@ data:
   # Public website: "blog-public@kubernetescrd". An empty string does not work,
   # Flux falls back to this default.
   blog_ingress_middlewares: "blog-login@kubernetescrd"
+  # "Deploy Day", a public browser game with an API and a CNPG database.
+  # Needs these Secrets in deploy_day_namespace before it can start:
+  #   deploy-day-harbor-pull   dockerconfigjson, pull-only robot (chart, images)
+  #   deploy-day-admin         key "password", at least 12 characters
+  #   deploy-day-legal         key "values.yaml" with legal.name, .address, .email
+  #   deploy-day-postgres-backup-credentials
+  #                            AWS_ENDPOINTS, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+  deploy_day_suspend: "true"
+  deploy_day_namespace: "deploy-day"
+  deploy_day_host_label: "deployday"
+  # Release: version of the chart and tag of both images.
+  deploy_day_version: "0.1.0"
+  deploy_day_registry_project: "harbor.h4xx.io/deploy-day"
+  deploy_day_image_pull_secret: "deploy-day-harbor-pull"
+  deploy_day_admin_secret: "deploy-day-admin"
+  deploy_day_legal_secret: "deploy-day-legal"
+  deploy_day_web_replicas: "2"
+  deploy_day_web_requests_cpu: "10m"
+  deploy_day_web_requests_memory: "16Mi"
+  deploy_day_web_limits_memory: "64Mi"
+  deploy_day_api_replicas: "2"
+  deploy_day_api_requests_cpu: "50m"
+  deploy_day_api_requests_memory: "128Mi"
+  deploy_day_api_limits_memory: "384Mi"
+  deploy_day_postgres_instances: "1"
+  deploy_day_postgres_storage_class_name: "longhorn-disk-rwo-1r"
+  deploy_day_postgres_size: "5Gi"
+  deploy_day_postgres_requests_cpu: "100m"
+  deploy_day_postgres_requests_memory: "256Mi"
+  deploy_day_postgres_limits_memory: "1Gi"
+  deploy_day_postgres_backup_bucket: "deploy-day-postgres-backup"
+  deploy_day_postgres_backup_credential_secret_name: "deploy-day-postgres-backup-credentials"
+  deploy_day_postgres_backup_cron: "0 30 4 * * *"
+  deploy_day_postgres_backup_endpoint_url: ""
+  deploy_day_postgres_backup_generation: ""
+  deploy_day_postgres_backup_server_name: "deploy-day-postgres"
+  # These three belong together: recovery window < expiry of the bucket
+  # < days named in the privacy policy (apps/deploy-day/postgres.yaml).
+  deploy_day_postgres_backup_retention: "30d"
+  deploy_day_postgres_backup_expire_days: "33"
+  deploy_day_backup_days: "35"
   status_dashboard_suspend: "true"
   status_dashboard_namespace: "status-dashboard"
   status_dashboard_host: "status.h4xx.io"
