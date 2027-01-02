@@ -399,11 +399,12 @@ data:
   blog_image_tag: "sha-c938b4bc"
   # Serve it without a login:
   # blog_ingress_middlewares: "blog-public@kubernetescrd"
-  # Deploy Day, the game at deployday.h4xx.io. Not live: suspended by the base
-  # default. To publish it, first add the four secrets named in
-  # base/base-config.yaml, then set:
-  # deploy_day_suspend: "false"
-  # deploy_day_version: "<release pushed by the game's CI>"
+  # Deploy Day, the game at deployday.h4xx.io. A private preview behind Authelia
+  # since 2027-01-02, with draft legal texts. Before it may become public: a
+  # release from the tag workflow (final legal texts), then
+  # deploy_day_ingress_middlewares: "deploy-day-public@kubernetescrd"
+  deploy_day_suspend: "false"
+  deploy_day_version: "0.1.0-preview.1"
   deploy_day_postgres_instances: "3"
   deploy_day_postgres_backup_endpoint_url: http://backup.h4xx.io:9000
   home_automation_suspend: "false"

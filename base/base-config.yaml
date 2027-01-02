@@ -428,6 +428,10 @@ data:
   deploy_day_suspend: "true"
   deploy_day_namespace: "deploy-day"
   deploy_day_host_label: "deployday"
+  # The whole site is behind Authelia, for admins only. Public website:
+  # "deploy-day-public@kubernetescrd". An empty string does not work, Flux falls
+  # back to the default of the app, which is the login too.
+  deploy_day_ingress_middlewares: "traefik-authelia-forwardauth-redirect@kubernetescrd"
   # Release: version of the chart and tag of both images.
   deploy_day_version: "0.1.0"
   deploy_day_registry_project: "harbor.h4xx.io/deploy-day"
